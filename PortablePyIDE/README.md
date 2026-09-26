@@ -37,13 +37,19 @@
 
 ## 开发运行
 
+先安装 Python，在克隆仓库的根目录打开 PowerShell，再执行：
+
 ```powershell
-cd c:\aaa\portable_py_ide
-powershell -ExecutionPolicy Bypass -File .\scripts\setup_dev.ps1
+cd .\PortablePyIDE
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
+$env:PYTHONPATH="$PWD\app"
 .\.venv\Scripts\python.exe -m portable_py_ide
 ```
 
-如果你不想创建虚拟环境，也可以设置 `PYTHONPATH` 后用已有 Python 启动：
+`PYTHONPATH` 只对当前终端生效。再次启动时，在 `PortablePyIDE` 目录重新设置它，再执行最后一条命令即可。
+
+如果使用已安装好 `requirements-windows.txt` 中依赖的 Python，也可在 `PortablePyIDE` 目录执行：
 
 ```powershell
 $env:PYTHONPATH="$PWD\app"
@@ -52,20 +58,9 @@ python -m portable_py_ide
 
 ## Windows 便携包
 
-```powershell
-cd c:\aaa\portable_py_ide
-powershell -ExecutionPolicy Bypass -File .\scripts\build_windows_release.ps1
-```
+仓库中的 `start.bat` 是便携包启动入口，它会调用 `runtime\python\pythonw.exe`。当前仓库未包含该 Python 运行时，也未包含自动打包脚本；单独克隆源码后应使用上面的开发运行方式。
 
-生成目录：
-
-```text
-dist\PortablePyIDE-win-x64\
-```
-
-孩子只需要双击里面的 `start.bat`。发布包会包含官方 Python 3.13.13 Windows embeddable runtime 和应用依赖。
-
-脚本会优先生成 `小小Python创作室.exe` 作为启动入口；如果构建机缺少 C# 编译能力，会保留 `start.bat` 作为备用入口。
+制作便携包时，需要自行准备嵌入式 Python、安装应用依赖，并让运行时能导入 `app/portable_py_ide` 包，然后验证 `start.bat` 可以启动应用。
 
 ## AI 小老师
 

@@ -8,7 +8,7 @@
 |------|------|------|
 | [student_query_system](./student_query_system) | C++ / Qt | 学生信息查询系统 — 基于 CSV 的 SQL 查询引擎 |
 | [DeepSeekConfigTool](./DeepSeekConfigTool) | C++ / Qt | DeepSeek API 调用工具 — 对话式 AI 助手 |
-| [PortablePyIDE](./PortablePyIDE) | Python / PyQt6 | 小学 Python 图形化 IDE — 零配置，双击即用 |
+| [PortablePyIDE](./PortablePyIDE) | Python / PyQt6 | 小学 Python 图形化 IDE，源码运行方式见子项目说明 |
 
 ---
 
@@ -22,7 +22,7 @@
 - 主键唯一性检查、全表删除确认
 - 逗号感知分割，智能 WHERE 关键字识别
 
-**技术栈：** C++17 / Qt Widgets / CSV
+**技术栈：** C++11 / Qt Widgets / CSV
 
 **详细文档：** [student_query_system/README.md](./student_query_system/README.md)
 
@@ -46,7 +46,7 @@
 
 ## PortablePyIDE — 小学 Python 图形化 IDE
 
-面向小学 3-6 年级的零配置 Python IDE，双击即可开始写代码。
+面向小学 3-6 年级的 Python IDE，包含源码与便携包启动入口。当前仓库未包含便携 Python 运行时，克隆后请按子项目文档安装依赖运行。
 
 **核心特性：**
 - 语法高亮、代码提示、自动缩进
@@ -64,6 +64,21 @@
 ## 资料
 
 课程设计相关的 CSV 数据文件、Qt 练习源码、笔记和课程设计计划 PDF。
+
+## 开发入口
+
+安装 Qt 开发环境、`qmake` 和 `make` 后，在各项目目录编译：
+
+```bash
+cd student_query_system
+qmake student_query_system.pro
+make
+./student_query_system
+```
+
+DeepSeek 工具的编译步骤见 [DeepSeekConfigTool/README.md](DeepSeekConfigTool/README.md)。Python IDE 的安装与启动步骤见 [PortablePyIDE/README.md](PortablePyIDE/README.md)。
+
+根目录 `deploy.sh` 用于在 Linux 上收集两个 Qt 程序及其依赖并打包到 `dist/QtApps.tar.gz`。运行前需先编译两个程序，并安装 `patchelf` 与脚本所需的 Qt 5 插件；脚本中的插件目录目前针对 Linux x86_64。
 
 ---
 
