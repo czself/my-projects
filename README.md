@@ -61,6 +61,14 @@
 
 ---
 
+## 按场景体验
+
+| 项目 | 操作与预期结果 |
+| --- | --- |
+| 学生信息查询 | 在 SQL 输入区执行 `SELECT ID, NAME FROM student;`，结果表仅显示这两列。需要检查写入逻辑时，用测试 CSV 插入一条记录，再用相同主键重复插入，核对重复记录是否被拒绝。[SQL 示例](student_query_system/README.md#使用方法) |
+| DeepSeek 实验配置工具 | 填写服务地址和自己的 API Key，选择含 `.docx` 的实验报告目录，提交提示词后在日志区域查看接口返回。[编译与配置](DeepSeekConfigTool/README.md#编译运行) |
+| PortablePyIDE | 打开[多文件示例](PortablePyIDE/examples/learning/08_multi_file_project/)，将 `main.py` 设为主文件。从另一个标签发起运行，检查同目录模块的导入。也可打开[断点示例](PortablePyIDE/examples/debug_breakpoints.py)，停下后查看局部变量。 |
+
 ## 资料
 
 课程设计相关的 CSV 数据文件、Qt 练习源码、笔记和课程设计计划 PDF。
