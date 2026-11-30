@@ -13,8 +13,8 @@ moc_predefs.h
 *.pro.user
 
 # 二进制/可执行文件
-design/DeepSeekConfigTool/build/
-design/student_query_system/student_query_system
+DeepSeekConfigTool/build/
+student_query_system/student_query_system
 practice/x
 */practice_*
 */practice_0*
@@ -32,6 +32,15 @@ out/
 Thumbs.db
 *.o
 # DeepSeekConfigTool 可执行文件
-design/DeepSeekConfigTool/DeepSeekConfigTool
+DeepSeekConfigTool/DeepSeekConfigTool
 # CSV 备份文件
 *.bak
+
+# Qt / Python 本地构建和发布目录
+build/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

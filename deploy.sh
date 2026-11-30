@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-DESIGN_DIR="/home/sz/coderepo/study/data_Structure_work/design"
+DESIGN_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DIST_DIR="${DESIGN_DIR}/dist/QtApps"
 QT_PLUGINS="/usr/lib/x86_64-linux-gnu/qt5/plugins"
 
@@ -95,7 +95,7 @@ tar czf QtApps.tar.gz QtApps/
 echo ""
 echo "=== 完成 ==="
 echo "发布包: ${DESIGN_DIR}/dist/QtApps.tar.gz"
-echo "大小: $(du -sh ${DESIGN_DIR}/dist/QtApps.tar.gz | cut -f1)"
+echo "大小: $(du -sh "${DESIGN_DIR}/dist/QtApps.tar.gz" | cut -f1)"
 echo ""
 echo "使用方法："
 echo "  1. 解压: tar xzf QtApps.tar.gz"
