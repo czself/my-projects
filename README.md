@@ -4,11 +4,11 @@
 
 ## 项目一览
 
-| 项目 | 语言 | 简介 |
+| 项目 | 技术栈 | 简介 |
 |------|------|------|
-| [student_query_system](./student_query_system) | C++ / Qt | 学生信息查询系统 — 基于 CSV 的 SQL 查询引擎 |
-| [DeepSeekConfigTool](./DeepSeekConfigTool) | C++ / Qt | DeepSeek API 调用工具 — 对话式 AI 助手 |
-| [PortablePyIDE](./PortablePyIDE) | Python / PyQt6 | 小学 Python 图形化 IDE，源码运行方式见子项目说明 |
+| [student_query_system](./student_query_system) | C++11、Qt Widgets、CSV | 学生信息查询系统，自行解析并执行常用 SQL 语句 |
+| [DeepSeekConfigTool](./DeepSeekConfigTool) | C++17、Qt Widgets、Qt Network | 可配置模型和服务地址的桌面对话客户端 |
+| [PortablePyIDE](./PortablePyIDE) | Python、PyQt6、QScintilla | 带运行、断点调试和错误解释的教学 IDE |
 
 ---
 
@@ -22,7 +22,7 @@
 - 主键唯一性检查、全表删除确认
 - 逗号感知分割，智能 WHERE 关键字识别
 
-**技术栈：** C++11 / Qt Widgets / CSV
+**源码入口**。[sqlexecutor.cpp](student_query_system/sqlexecutor.cpp)处理 SQL 语句，[crud.cpp](student_query_system/crud.cpp)实现记录操作，[csv.cpp](student_query_system/csv.cpp)处理 CSV 读写。
 
 **详细文档：** [student_query_system/README.md](./student_query_system/README.md)
 
@@ -38,7 +38,7 @@
 - 实时日志输出
 - 网络请求与界面分离的信号槽架构
 
-**技术栈：** C++17 / Qt Widgets / Qt Network
+**源码入口**。[mainwindow.cpp](DeepSeekConfigTool/mainwindow.cpp)负责桌面对话与配置界面，[deepseekapi.cpp](DeepSeekConfigTool/deepseekapi.cpp)负责请求与响应。
 
 **详细文档：** [DeepSeekConfigTool/实现说明.md](./DeepSeekConfigTool/实现说明.md)
 
@@ -55,7 +55,7 @@
 - 多文件项目支持（设主文件后一键运行）
 - 中文界面，按钮少而清晰
 
-**技术栈：** Python / PyQt6 / QScintilla
+**源码入口**。[editor.py](PortablePyIDE/app/portable_py_ide/editor.py)实现编辑器，[runner.py](PortablePyIDE/app/portable_py_ide/runner.py)与[debug_runner.py](PortablePyIDE/app/portable_py_ide/debug_runner.py)提供运行和调试入口，[ai_client.py](PortablePyIDE/app/portable_py_ide/ai_client.py)处理 AI 请求。
 
 **详细文档：** [PortablePyIDE/README.md](./PortablePyIDE/README.md)
 
